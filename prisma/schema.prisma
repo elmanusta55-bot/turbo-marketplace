@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String?   // optional if OAuth
+  role          Role      @default(USER)
+  createdAt     DateTime  @default(now())
+  listings      Listing[] @relation("SellerListings")
+  favorites     Favorite[]
+  messagesSent  Message[] @relation("sentMessages")
+  messagesRecv  Message[] @relation("recvMessages")
+}
+
+model Listing {
+  id                    String    @id @default(cuid())
+  title                 String
+  price                 Float
+  level                 Int
+  server                String
+  rank                  String
+  elitePass             Boolean
+  legendaryGunSkins     Int
+  evoGuns               Int
+  emotes                Int
+  description           String
+  images                Image[]
+  seller                User      @relation("SellerListings", fields: [sellerId], references: [id])
+  sellerId              String
+  isFeatured            Boolean   @default(false)
+  approved              Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  favorites             Favorite[]
+  messages              Message[]
+}
+
+model Image {
+  id         String   @id @default(cuid())
+  url        String
+  listing    Listing  @relation(fields: [listingId], references: [id])
+  listingId  String
+  order      Int      @default(0)
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  listing   Listing  @relation(fields: [listingId], references: [id])
+  listingId String
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  from      User     @relation("sentMessages", fields: [fromId], references: [id])
+  fromId    String
+  to        User     @relation("recvMessages", fields: [toId], references: [id])
+  toId      String
+  listing   Listing? @relation(fields: [listingId], references: [id])
+  listingId String?
+  content   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+}

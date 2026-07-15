@@ -1,71 +1,30 @@
-# Turbo Marketplace 🚗
+# FF Marketplace — Turbo Marketplace
 
-Avtomobil satışı üçün tam fəaliyyətli e-commerce platforması.
+This repository contains a Next.js + Tailwind CSS + Prisma scaffold for a Free Fire accounts marketplace with a dark orange/black theme.
 
-## Xüsusiyyətlər
+What's included:
+- Next.js (App Router)
+- Tailwind CSS mobile-first dark UI
+- Prisma schema for Postgres
+- NextAuth (credentials) example
+- Image upload API (Cloudinary)
+- Listing creation, browsing, featured listings
+- Admin approval flow (listings created as unapproved)
 
-- ✅ Avtomobil elanlarının dərc edilməsi
-- ✅ Fotoşəkil yükləməsi (maksimum 10 şəkil)
-- ✅ Axtarış və filtrləmə
-- ✅ İstifadəçi profili və elan idarəçiliyi
-- ✅ Mesajlaşma sistemi
-- ✅ Admin paneli
-- ✅ Responsive dizayn
+Setup (local):
+1. Copy .env.example to .env and set DATABASE_URL, NEXTAUTH_SECRET, CLOUDINARY_URL, NEXT_PUBLIC_SITE_URL.
+2. Install dependencies: npm install
+3. Generate Prisma client and run migration: npx prisma generate && npx prisma migrate dev --name init
+4. Run dev server: npm run dev
 
-## Texnologiya Stakı
+Deployment:
+- I recommend Vercel. Add environment variables in the Vercel dashboard.
 
-### Frontend
-- **Next.js 14** - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **React Query** - Data fetching
-- **Zustand** - State management
+Branch:
+- This work has been pushed to branch `init-ff-marketplace`. The default branch was not modified.
 
-### Backend
-- **Node.js + Express** - Server
-- **PostgreSQL** - Database
-- **Prisma ORM** - Database layer
-- **JWT** - Authentication
-- **Multer** - File uploads
-- **Nodemailer** - Email notifications
+Next steps I can help with:
+- Add remaining API routes (auth route, favorites, messages, admin endpoints).
+- Open a pull request to merge into default branch.
+- Configure CI/CD and Vercel deployment.
 
-### DevOps
-- **Docker** - Containerization
-- **GitHub Actions** - CI/CD
-- **AWS/Vercel** - Deployment
-
-## Layihə Strukturu
-
-```
-turbo-marketplace/
-├── backend/                 # Node.js + Express
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── models/
-│   │   ├── middleware/
-│   │   ├── utils/
-│   │   └── server.ts
-│   ├── prisma/
-│   │   └── schema.prisma
-│   ├── .env.example
-│   └── package.json
-├── frontend/                # Next.js
-│   ├── app/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── layout.tsx
-│   ├── public/
-│   ├── .env.example
-│   └── package.json
-├── docker-compose.yml
-└── README.md
-```
-
-## Quraşdırma
-
-[Quraşdırma sənədinə baxın](./SETUP.md)
-
-## Lisenziya
-
-MIT
